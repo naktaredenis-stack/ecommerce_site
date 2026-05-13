@@ -1,0 +1,110 @@
+{% extends 'store/base.html' %}
+{% load crispy_forms_tags %}
+{% block title %}My Profile - E-Commerce Store{% endblock %}
+
+{% block content %}
+<div class="row">
+    <div class="col-md-3">
+        <div class="card">
+            <div class="card-header bg-primary text-white">
+                <h5 class="mb-0">Menu</h5>
+            </div>
+            <div class="list-group list-group-flush">
+                <a href="{% url 'store:dashboard' %}" class="list-group-item list-group-item-action">
+                    <i class="fas fa-tachometer-alt"></i> Dashboard
+                </a>
+                <a href="{% url 'store:profile' %}" class="list-group-item list-group-item-action active">
+                    <i class="fas fa-user"></i> Profile
+                </a>
+                <a href="{% url 'store:order_history' %}" class="list-group-item list-group-item-action">
+                    <i class="fas fa-shopping-bag"></i> Orders
+                </a>
+                <a href="{% url 'store:cart' %}" class="list-group-item list-group-item-action">
+                    <i class="fas fa-shopping-cart"></i> Cart
+                </a>
+                <a href="{% url 'logout' %}" class="list-group-item list-group-item-action text-danger">
+                    <i class="fas fa-sign-out-alt"></i> Logout
+                </a>
+            </div>
+        </div>
+    </div>
+    
+    <div class="col-md-9">
+        <div class="card">
+            <div class="card-header bg-primary text-white">
+                <h4 class="mb-0">Profile Information</h4>
+            </div>
+            <div class="card-body">
+                <form method="post" enctype="multipart/form-data">
+                    {% csrf_token %}
+                    
+                    <div class="row">
+                        <div class="col-md-4 text-center">
+                            {% if user.profile.profile_picture %}
+                                <img src="{{ user.profile.profile_picture.url }}" class="img-fluid rounded-circle mb-3" style="width: 150px; height: 150px; object-fit: cover;">
+                            {% else %}
+                                <div class="bg-secondary text-white rounded-circle d-flex align-items-center justify-content-center mx-auto mb-3" style="width: 150px; height: 150px;">
+                                    <i class="fas fa-user fa-5x"></i>
+                                </div>
+                            {% endif %}
+                            {{ profile_form.profile_picture }}
+                        </div>
+                        
+                        <div class="col-md-8">
+                            <h5>Account Information</h5>
+                            <div class="row">
+                                <div class="col-md-6 mb-3">
+                                    {{ user_form.first_name|as_crispy_field }}
+                                </div>
+                                <div class="col-md-6 mb-3">
+                                    {{ user_form.last_name|as_crispy_field }}
+                                </div>
+                            </div>
+                            <div class="mb-3">
+                                {{ user_form.email|as_crispy_field }}
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <hr>
+                    <h5>Contact Information</h5>
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            {{ profile_form.phone|as_crispy_field }}
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            {{ profile_form.date_of_birth|as_crispy_field }}
+                        </div>
+                    </div>
+                    
+                    <div class="mb-3">
+                        {{ profile_form.address|as_crispy_field }}
+                    </div>
+                    
+                    <div class="row">
+                        <div class="col-md-4 mb-3">
+                            {{ profile_form.city|as_crispy_field }}
+                        </div>
+                        <div class="col-md-4 mb-3">
+                            {{ profile_form.state|as_crispy_field }}
+                        </div>
+                        <div class="col-md-4 mb-3">
+                            {{ profile_form.postal_code|as_crispy_field }}
+                        </div>
+                    </div>
+                    
+                    <div class="mb-3">
+                        {{ profile_form.country|as_crispy_field }}
+                    </div>
+                    
+                    <div class="text-end mt-3">
+                        <button type="submit" class="btn btn-primary">
+                            <i class="fas fa-save"></i> Save Changes
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

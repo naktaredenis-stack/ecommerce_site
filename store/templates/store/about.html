@@ -1,0 +1,151 @@
+{% extends 'store/base.html' %}
+{% block title %}About Us - E-Commerce Store{% endblock %}
+
+{% block content %}
+<!-- Hero Section -->
+<div class="bg-primary text-white py-5 mb-5">
+    <div class="container">
+        <h1 class="display-4">About Us</h1>
+        <p class="lead">Learn more about our story, mission, and values</p>
+    </div>
+</div>
+
+<div class="container">
+    <!-- Mission & Vision -->
+    <div class="row mb-5">
+        <div class="col-md-6 mb-4">
+            <div class="card h-100">
+                <div class="card-body">
+                    <i class="fas fa-bullseye fa-3x text-primary mb-3"></i>
+                    <h3>Our Mission</h3>
+                    <p class="lead">{{ company.mission }}</p>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-6 mb-4">
+            <div class="card h-100">
+                <div class="card-body">
+                    <i class="fas fa-eye fa-3x text-primary mb-3"></i>
+                    <h3>Our Vision</h3>
+                    <p class="lead">{{ company.vision }}</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Our Story -->
+    <div class="row mb-5">
+        <div class="col-12">
+            <div class="card">
+                <div class="card-body">
+                    <h3><i class="fas fa-history text-primary me-2"></i> Our Story</h3>
+                    <p class="lead">{{ company.story }}</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Our Values -->
+    <div class="row mb-5">
+        <div class="col-12">
+            <h3 class="text-center mb-4"><i class="fas fa-heart text-primary me-2"></i> Our Core Values</h3>
+            <div class="row">
+                {% for value in company.values %}
+                <div class="col-md-2 col-6 mb-3 text-center">
+                    <div class="value-card p-3">
+                        <i class="fas fa-check-circle fa-2x text-success mb-2"></i>
+                        <p class="mb-0"><strong>{{ value }}</strong></p>
+                    </div>
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+    </div>
+
+    <!-- Statistics -->
+    <div class="row mb-5">
+        <div class="col-12">
+            <h3 class="text-center mb-4">Our Impact</h3>
+            <div class="row text-center">
+                <div class="col-md-3 col-6 mb-3">
+                    <div class="stat-box p-3 bg-light rounded">
+                        <i class="fas fa-users fa-3x text-primary mb-2"></i>
+                        <h4>{{ company.stats.customers }}</h4>
+                        <p>Happy Customers</p>
+                    </div>
+                </div>
+                <div class="col-md-3 col-6 mb-3">
+                    <div class="stat-box p-3 bg-light rounded">
+                        <i class="fas fa-box-open fa-3x text-primary mb-2"></i>
+                        <h4>{{ company.stats.products }}</h4>
+                        <p>Products</p>
+                    </div>
+                </div>
+                <div class="col-md-3 col-6 mb-3">
+                    <div class="stat-box p-3 bg-light rounded">
+                        <i class="fas fa-shopping-cart fa-3x text-primary mb-2"></i>
+                        <h4>{{ company.stats.orders }}</h4>
+                        <p>Orders Completed</p>
+                    </div>
+                </div>
+                <div class="col-md-3 col-6 mb-3">
+                    <div class="stat-box p-3 bg-light rounded">
+                        <i class="fas fa-globe fa-3x text-primary mb-2"></i>
+                        <h4>{{ company.stats.countries }}</h4>
+                        <p>Countries Served</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Team Section -->
+    <div class="row mb-5">
+        <div class="col-12">
+            <h3 class="text-center mb-4"><i class="fas fa-users text-primary me-2"></i> Meet Our Team</h3>
+            <div class="row">
+                {% for member in company.team_members %}
+                <div class="col-md-4 mb-4">
+                    <div class="card text-center">
+                        <div class="card-body">
+                            <i class="fas fa-user-circle fa-4x text-secondary mb-3"></i>
+                            <h5>{{ member.name }}</h5>
+                            <p class="text-primary">{{ member.role }}</p>
+                            <p class="text-muted">{{ member.bio }}</p>
+                        </div>
+                    </div>
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+    </div>
+
+    <!-- Call to Action -->
+    <div class="row mb-5">
+        <div class="col-12 text-center bg-light p-5 rounded">
+            <h3>Ready to Start Shopping?</h3>
+            <p>Join thousands of satisfied customers who shop with us every day</p>
+            <a href="{% url 'store:product_list' %}" class="btn btn-primary btn-lg">Shop Now</a>
+        </div>
+    </div>
+</div>
+
+<style>
+    .value-card {
+        transition: transform 0.3s ease;
+        background: #f8f9fa;
+        border-radius: 10px;
+    }
+    .value-card:hover {
+        transform: translateY(-5px);
+        background: #e9ecef;
+    }
+    .stat-box {
+        transition: all 0.3s ease;
+    }
+    .stat-box:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+    }
+</style>
+{% endblock %}
